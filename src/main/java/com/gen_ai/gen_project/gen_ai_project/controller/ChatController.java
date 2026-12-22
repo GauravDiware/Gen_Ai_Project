@@ -11,15 +11,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/")
 public class ChatController {
 
-    private ChatClient chatClient;
+    private ChatClient openAiChatClient;
 
-     public ChatController(ChatClient.Builder builder){
-        this.chatClient = builder.build();
+    public ChatController(ChatClient openAiChatClient){
+        this.openAiChatClient = openAiChatClient;
     }
 
     @GetMapping("/chat")
     public ResponseEntity<String> chat(@RequestParam(value = "q", required = true)String q){
-         var resultResponce =  chatClient.prompt(q).call().content();
+         var resultResponce =  this.openAiChatClient
+                 .prompt(q)
+                 .call()
+                 .content();
         return ResponseEntity.ok(resultResponce);
     }
 }
